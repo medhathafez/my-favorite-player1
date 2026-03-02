@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>نشاط القراءة والفهم - الرياضة</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Naskh Arabic', serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            padding: 20px;
+        }
+
+        /* شاشة الترحيب */
+        .welcome-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            direction: ltr;
+        }
+
+        .welcome-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            font-family: sans-serif;
+        }
+
+        .welcome-box h2 { color: #2563eb; margin-bottom: 15px; }
+        .welcome-box p { color: #6b7280; margin-bottom: 20px; font-size: 14px; }
+        
+        .welcome-box input {
+            width: 100%; padding: 12px; border: 2px solid #e5e7eb;
+            border-radius: 8px; font-size: 16px; margin-bottom: 20px;
+            outline: none; text-align: center;
+        }
+        .welcome-box input:focus { border-color: #2563eb; }
+
+        .start-btn {
+            background-color: #2563eb; color: white; border: none;
+            padding: 12px 30px; border-radius: 8px; font-size: 18px;
+            font-weight: bold; cursor: pointer; width: 100%;
+        }
+        .start-btn:disabled { background-color: #9ca3af; cursor: not-allowed; }
+
+        /* منطقة المحتوى الرئيسي */
+        #main-content { display: none; max-width: 800px; margin: 0 auto; }
+        
+        /* المنطقة التي سيتم تصويرها */
+        #capture-area {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .student-badge {
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: sans-serif;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            direction: ltr;
+        }
+
+        /* نص القراءة */
+        .reading-text {
+            font-size: 18px; /* حجم الخط المطلوب */
+            line-height: 2.2;
+            background-color: #fffbeb;
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 5px solid #f59e0b;
+            margin-bottom: 30px;
+            text-align: justify;
+            font-weight: bold;
+        }
+
+        /* الأسئلة */
+        .question-card {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .question-title {
+            font-size: 18px; 
+            font-weight: 900; 
+            margin-bottom: 15px; 
+            color: #111827;
+            display: flex;
+            align-items: center;
+        }
+
+        /* أيقونة الترجمة والـ Tooltip */
+        .hover-translate-container {
+            position: relative;
+            display: inline-block;
+            margin-left: 10px;
+            cursor: help;
+        }
+        .hover-translate-container .icon {
+            font-size: 20px;
+            color: #3b82f6;
+            background: #eff6ff;
+            border-radius: 50%;
+            padding: 2px;
+        }
+        .hover-translate-container .tooltip-text {
+            visibility: hidden;
+            background-color: #1f2937;
+            color: #fff;
+            text-align: center;
+            padding: 8px 12px;
+            border-radius: 6px;
+            position: absolute;
+            z-index: 10;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 15px;
+            font-family: sans-serif;
+            font-weight: normal;
+            opacity: 0;
+            transition: opacity 0.3s;
+            direction: ltr;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        /* المثلث الصغير تحت الـ tooltip */
+        .hover-translate-container .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1f2937 transparent transparent transparent;
+        }
+        .hover-translate-container:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .option-label {
+            display: block; padding: 12px 15px; margin-bottom: 10px;
+            background-color: #ffffff; border: 2px solid #d1d5db;
+            border-radius: 8px; cursor: pointer; transition: all 0.2s;
+            font-size: 16px; font-weight: 700; line-height: 1.6;
+        }
+        
+        .option-label:hover { border-color: #9ca3af; background-color: #f3f4f6; }
+        input[type="radio"] { margin-left: 10px; transform: scale(1.2); }
+        input[type="radio"]:checked + span { color: #2563eb; }
+        .option-label.selected { border-color: #2563eb; background-color: #eff6ff; }
+
+        /* تنسيقات الإجابة الصحيحة والخاطئة بعد التقييم */
+        .option-label.correct { border-color: #10b981; background-color: #ecfdf5; color: #065f46; }
+        .option-label.wrong { border-color: #ef4444; background-color: #fef2f2; color: #991b1b; }
+
+        .submit-btn {
+            background-color: #10b981; color: white; border: none;
+            padding: 15px 40px; border-radius: 50px; font-size: 20px;
+            font-weight: bold; cursor: pointer; display: block;
+            margin: 0 auto; width: 100%; max-width: 300px;
+            font-family: 'Noto Naskh Arabic', serif;
+        }
+        .submit-btn:hover { background-color: #059669; }
+
+        #result-box {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #1e40af;
+            color: white;
+            font-family: sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            direction: ltr;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-box">
+            <h2>Reading Comprehension</h2>
+            <p>Please enter your name in English to start</p>
+            <input type="text" id="student-name" placeholder="Student Name (English)" pattern="[A-Za-z\s]+">
+            <button id="start-btn" class="start-btn" disabled>Start Activity</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div id="capture-area">
+            <div id="display-name" class="student-badge"></div>
+            
+            <div class="reading-text">
+                أَوَدُّ أَنْ أُخْبِرَكُمْ أَنَّ الرِّيَاضَةَ تَجْعَلُنِي أَشْعُرُ بِالْمُتْعَةِ، وَذَلِكَ عِنْدَمَا أُشَاهِدُ الدَّوْرِيَّ الإِنْجِلِيزِيَّ، وَ خَاصَةً مُبَارَيَاتِ نَادِي لِيفِرْبُولَ. أُشَجِّعُ فَرِيقَ لِيفِرْبُولَ لأَنَّهُ فَرِيقٌ قَوِيٌّ وَ لَهُ تَارِيخٌ كَبِيرٌ فِي البُطُولَاتِ. أُضِيفُ أَنِّي أُشَجِّعُ أَشْهَرَ لَاعِبٍ فِي إِنْجِلْتِرَا -"مُحَمَّد صَلَاح" - لأَنَّهُ لَاعِبٌ نَشِيطٌ وَمَوْهُوبٌ، كَما أَحْرَزَ الكَثِيرَ مِنَ الأَهْدَافِ فِي مُبارَياته.
+                فِي رَأْيِي، اللَّاعِبُ "مُحَمَّد صَلَاح" أَسْرَعُ لاعِبٍ فِي العالَمِ، وَأَرْجُو أَنْ أُصْبِحَ مِثْلَهُ يَوْمًا مَا.
+            </div>
+
+            <div id="quiz-container"></div>
+            
+            <div id="result-box"></div>
+        </div>
+
+        <button id="submit-btn" class="submit-btn">إرسال الإجابات (Submit)</button>
+    </div>
+
+    <script>
+        // 1. قاعدة بيانات الأسئلة المبسطة للصف السابع
+        const questionsData = [
+            {
+                question: "مَا فَائِدَةُ الرِّيَاضَةِ؟",
+                enTranslation: "What is the benefit of sports?",
+                options: [
+                    { text: "الرِّيَاضَةُ تَجْعَلُنِي أَشْعُرُ بِالمُتْعَةِ عِنْدَ مُشَاهَدَةِ المُبَارَيَاتِ.", correct: true },
+                    { text: "الرِّيَاضَةُ تُسَاعِدُ عَلَى النَّوْمِ مُبَكِّرًا بَعْدَ المَدْرَسَةِ.", correct: false },
+                    { text: "الرِّيَاضَةُ تَجْعَلُنِي أَشْعُرُ بِالمَلَلِ الشَّدِيدِ.", correct: false },
+                    { text: "الرِّيَاضَةُ مُفِيدَةٌ فَقَطْ لِلَّاعِبِينَ فِي المَلْعَبِ.", correct: false }
+                ]
+            },
+            {
+                question: "عَلِّلْ: هُوَ يُشَجِّعُ نَادِيَ لِيفَرْبُولْ.",
+                enTranslation: "Give reason: Why does he support Liverpool club?",
+                options: [
+                    { text: "لِأَنَّهُ فَرِيقٌ قَوِيٌّ وَلَهُ تَارِيخٌ كَبِيرٌ فِي البُطُولَاتِ.", correct: true },
+                    { text: "لِأَنَّهُ النَّادِي الوَحِيدُ فِي إِنْجِلْتِرَا.", correct: false },
+                    { text: "لِأَنَّ جَمِيعَ أَصْدِقَائِهِ يُشَجِّعُونَ هَذَا الفَرِيقَ.", correct: false },
+                    { text: "لِأَنَّ مَلْعَبَ النَّادِي قَرِيبٌ مِنْ مَنْزِلِهِ.", correct: false }
+                ]
+            },
+            {
+                question: "دَلِّلْ: مُحَمَّدُ صَلَاح لَاعِبٌ مُحْتَرِفٌ.",
+                enTranslation: "Provide evidence: Mohamed Salah is a professional player.",
+                options: [
+                    { text: "لِأَنَّهُ نَشِيطٌ وَمَوْهُوبٌ وَيُسَجِّلُ الكَثِيرَ مِنَ الأَهْدَافِ.", correct: true },
+                    { text: "لِأَنَّهُ يَلْعَبُ كُرَةَ القَدَمِ مَعَ أَصْدِقَائِهِ كُلَّ يَوْمٍ.", correct: false },
+                    { text: "لِأَنَّهُ يُفَضِّلُ الجُلُوسَ وَلَا يُشَارِكُ فِي المُبَارَيَاتِ.", correct: false },
+                    { text: "لِأَنَّهُ أَكْبَرُ لَاعِبٍ فِي الفَرِيقِ وَلَا يَرْكُضُ.", correct: false }
+                ]
+            },
+            {
+                question: "مَاذَا يَتَمَنَّى الكَاتِبُ فِي المُسْتَقْبَلِ؟",
+                enTranslation: "What does the writer wish for in the future?",
+                options: [
+                    { text: "يَتَمَنَّى أَنْ يُصْبِحَ مِثْلَ اللَّاعِبِ مُحَمَّد صَلَاح.", correct: true },
+                    { text: "يَتَمَنَّى أَنْ يُسَافِرَ لِيَعْمَلَ مُدَرِّبًا.", correct: false },
+                    { text: "يَتَمَنَّى أَنْ يَشْتَرِيَ نَادِي لِيفِرْبُول.", correct: false },
+                    { text: "يَتَمَنَّى أَنْ يَلْعَبَ كُرَةَ السَّلَّةِ فَقَطْ.", correct: false }
+                ]
+            },
+            {
+                question: "بِمَاذَا يَتَمَيَّزُ اللَّاعِبُ 'مُحَمَّد صَلَاح' بَدَنِيًّا فِي رَأْيِ الكَاتِبِ؟",
+                enTranslation: "What physically distinguishes the player 'Mohamed Salah' in the writer's opinion?",
+                options: [
+                    { text: "هُوَ أَسْرَعُ لَاعِبٍ فِي العَالَمِ.", correct: true },
+                    { text: "هُوَ أَطْوَلُ لَاعِبٍ فِي الفَرِيقِ.", correct: false },
+                    { text: "يَمْتَلِكُ قُوَّةً بَدَنِيَّةً ضَعِيفَةً.", correct: false },
+                    { text: "هُوَ أَقْوَى مُدَافِعٍ فِي الدَّوْرِي.", correct: false }
+                ]
+            }
+        ];
+
+        let studentName = "";
+
+        // 2. دالة لخلط المصفوفات (الأسئلة والإجابات)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // 3. شاشة البداية
+        const nameInput = document.getElementById('student-name');
+        const startBtn = document.getElementById('start-btn');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const mainContent = document.getElementById('main-content');
+        const displayName = document.getElementById('display-name');
+
+        nameInput.addEventListener('input', () => {
+            if (/^[A-Za-z\s]+$/.test(nameInput.value.trim())) {
+                startBtn.disabled = false;
+            } else {
+                startBtn.disabled = true;
+            }
+        });
+
+        startBtn.addEventListener('click', () => {
+            studentName = nameInput.value.trim();
+            displayName.innerText = `Student: ${studentName}`;
+            welcomeScreen.style.display = 'none';
+            mainContent.style.display = 'block';
+            renderQuiz();
+        });
+
+        // 4. بناء وعرض الأسئلة
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            // خلط ترتيب الأسئلة
+            const shuffledQuestions = shuffleArray([...questionsData]);
+
+            shuffledQuestions.forEach((q, qIndex) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'question-card';
+                
+                // بناء عنوان السؤال مع أيقونة الترجمة
+                const qTitle = document.createElement('div');
+                qTitle.className = 'question-title';
+                
+                const translateSpan = document.createElement('span');
+                translateSpan.className = 'hover-translate-container';
+                translateSpan.innerHTML = `<span class="icon">🌐</span><span class="tooltip-text">${q.enTranslation}</span>`;
+                
+                const textSpan = document.createElement('span');
+                textSpan.innerText = `${qIndex + 1}- ${q.question}`;
+
+                qTitle.appendChild(translateSpan);
+                qTitle.appendChild(textSpan);
+                qCard.appendChild(qTitle);
+
+                // خلط ترتيب الإجابات
+                const shuffledOptions = shuffleArray([...q.options]);
+
+                shuffledOptions.forEach((opt, optIndex) => {
+                    const label = document.createElement('label');
+                    label.className = 'option-label';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `question-${qIndex}`;
+                    input.value = opt.correct; 
+                    
+                    // تغيير تنسيق الإطار عند التحديد
+                    input.addEventListener('change', () => {
+                        const allLabels = qCard.querySelectorAll('.option-label');
+                        allLabels.forEach(l => l.classList.remove('selected'));
+                        label.classList.add('selected');
+                    });
+
+                    const span = document.createElement('span');
+                    span.innerText = opt.text;
+
+                    label.appendChild(input);
+                    label.appendChild(span);
+                    qCard.appendChild(label);
+                });
+
+                container.appendChild(qCard);
+            });
+        }
+
+        // 5. حساب النتيجة وتحميل الصورة
+        document.getElementById('submit-btn').addEventListener('click', () => {
+            const allQuestions = document.querySelectorAll('.question-card');
+            let score = 0;
+            let answeredAll = true;
+
+            allQuestions.forEach(card => {
+                const selected = card.querySelector('input[type="radio"]:checked');
+                if (!selected) {
+                    answeredAll = false;
+                }
+            });
+
+            if (!answeredAll) {
+                alert("الرجاء الإجابة على جميع الأسئلة قبل الإرسال.\nPlease answer all questions.");
+                return;
+            }
+
+            // إخفاء زر الإرسال وتقييم الإجابات
+            document.getElementById('submit-btn').style.display = 'none';
+
+            allQuestions.forEach(card => {
+                const inputs = card.querySelectorAll('input[type="radio"]');
+                inputs.forEach(input => {
+                    input.disabled = true; // تعطيل التعديل
+                    const label = input.closest('label');
+                    
+                    if (input.value === "true") {
+                        label.classList.add('correct'); 
+                    } else if (input.checked && input.value === "false") {
+                        label.classList.add('wrong'); 
+                    }
+                });
+                
+                const selected = card.querySelector('input[type="radio"]:checked');
+                if (selected && selected.value === "true") {
+                    score++;
+                }
+            });
+
+            // عرض النتيجة
+            const resultBox = document.getElementById('result-box');
+            resultBox.innerText = `Score: You got ${score} out of 5`;
+            resultBox.style.display = 'block';
+
+            // تأخير بسيط للتأكد من تحديث الألوان قبل التقاط الصورة
+            setTimeout(() => {
+                const captureArea = document.getElementById('capture-area');
+                
+                html2canvas(captureArea, { backgroundColor: "#ffffff", scale: 2 }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `${studentName.replace(/\s+/g, '_')}_Result.png`;
+                    link.href = canvas.toDataURL("image/png");
+                    link.click();
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

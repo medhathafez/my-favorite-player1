@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="google" content="notranslate">
+    <title>لَاعِبِي المُفَضَّل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dubai:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Dubai', sans-serif; }
+        body, html { height: 100%; overflow: hidden; background-color: #f0f4f8; }
+        
+        .container { display: flex; flex-direction: column; height: 100vh; }
+
+        nav {
+            position: relative;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            padding: 10px 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            z-index: 100;
+        }
+
+        /* تنسيق الرموز الرياضية المتحركة */
+        .bg-icon {
+            position: absolute;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        /* توزيع عشرات الرموز الرياضية بأماكن وأحجام وسرعات مختلفة */
+        .bg-icon:nth-child(1) { top: 5%; right: 5%; animation-delay: 0s; font-size: 24px; }
+        .bg-icon:nth-child(2) { bottom: 10%; right: 15%; animation-delay: 1s; font-size: 30px; }
+        .bg-icon:nth-child(3) { top: 15%; left: 10%; animation-delay: 2s; font-size: 22px; }
+        .bg-icon:nth-child(4) { bottom: 5%; left: 25%; animation-delay: 0.5s; font-size: 28px; }
+        .bg-icon:nth-child(5) { top: 40%; right: 25%; animation-delay: 1.5s; font-size: 20px; }
+        .bg-icon:nth-child(6) { bottom: 30%; left: 5%; animation-delay: 2.5s; font-size: 26px; }
+        .bg-icon:nth-child(7) { top: 10%; right: 40%; animation-delay: 0.8s; font-size: 24px; }
+        .bg-icon:nth-child(8) { bottom: 15%; left: 45%; animation-delay: 1.2s; font-size: 22px; }
+        .bg-icon:nth-child(9) { top: 50%; left: 15%; animation-delay: 0.3s; font-size: 25px; }
+        .bg-icon:nth-child(10) { top: 60%; right: 8%; animation-delay: 1.8s; font-size: 21px; }
+        .bg-icon:nth-child(11) { top: 20%; right: 55%; animation-delay: 0.2s; font-size: 28px; }
+        .bg-icon:nth-child(12) { bottom: 20%; left: 60%; animation-delay: 1.4s; font-size: 18px; }
+        .bg-icon:nth-child(13) { top: 35%; left: 35%; animation-delay: 2.1s; font-size: 32px; }
+        .bg-icon:nth-child(14) { bottom: 40%; right: 35%; animation-delay: 0.7s; font-size: 20px; }
+        .bg-icon:nth-child(15) { top: 70%; left: 30%; animation-delay: 1.1s; font-size: 24px; }
+        .bg-icon:nth-child(16) { top: 8%; left: 70%; animation-delay: 2.8s; font-size: 26px; }
+        .bg-icon:nth-child(17) { bottom: 8%; right: 75%; animation-delay: 0.4s; font-size: 22px; }
+        .bg-icon:nth-child(18) { top: 45%; right: 65%; animation-delay: 1.6s; font-size: 25px; }
+        .bg-icon:nth-child(19) { bottom: 50%; left: 50%; animation-delay: 2.3s; font-size: 29px; }
+        .bg-icon:nth-child(20) { top: 25%; right: 85%; animation-delay: 0.9s; font-size: 21px; }
+        .bg-icon:nth-child(21) { bottom: 25%; left: 80%; animation-delay: 1.7s; font-size: 27px; }
+        .bg-icon:nth-child(22) { top: 55%; left: 85%; animation-delay: 2.6s; font-size: 23px; }
+        .bg-icon:nth-child(23) { bottom: 60%; right: 80%; animation-delay: 0.6s; font-size: 19px; }
+        .bg-icon:nth-child(24) { top: 80%; left: 10%; animation-delay: 1.9s; font-size: 31px; }
+        .bg-icon:nth-child(25) { bottom: 75%; right: 10%; animation-delay: 0.1s; font-size: 24px; }
+        .bg-icon:nth-child(26) { top: 12%; left: 50%; animation-delay: 2.4s; font-size: 20px; }
+        .bg-icon:nth-child(27) { bottom: 12%; right: 50%; animation-delay: 1.3s; font-size: 26px; }
+        .bg-icon:nth-child(28) { top: 65%; left: 65%; animation-delay: 0.5s; font-size: 22px; }
+        .bg-icon:nth-child(29) { bottom: 65%; right: 60%; animation-delay: 2.7s; font-size: 28px; }
+        .bg-icon:nth-child(30) { top: 30%; left: 90%; animation-delay: 1.0s; font-size: 25px; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .logo {
+            position: absolute;
+            left: 15px;
+            top: 35%;
+            transform: translateY(-50%);
+            height: 60px;
+            mix-blend-mode: screen; 
+            z-index: 10;
+        }
+
+        .title-container {
+            display: grid;
+            place-items: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 10px;
+            cursor: pointer;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            z-index: 5;
+        }
+        
+        .title-container .ar, .title-container .en {
+            grid-area: 1 / 1;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        
+        .title-container .en {
+            opacity: 0;
+            color: #00E5FF; 
+            transform: translateY(10px);
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .title-container:hover .ar { opacity: 0; transform: translateY(-10px); }
+        .title-container:hover .en { opacity: 1; transform: translateY(0); }
+
+        .tabs-wrapper {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            z-index: 5;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+            padding: 0 2px;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: #302b63;
+            border-color: #00E5FF;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+        }
+
+        .tab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.25); transform: translateY(-2px); }
+
+        .tab-btn .ar, .tab-btn .en {
+            grid-area: 1 / 1;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tab-btn .en { opacity: 0; transform: scale(0.8); font-size: 12px; }
+        .tab-btn:hover .ar { opacity: 0; transform: scale(1.1); }
+        .tab-btn:hover .en { opacity: 1; transform: scale(1); color: #00E5FF; }
+        .tab-btn.active:hover .en { color: #302b63; }
+
+        iframe {
+            flex-grow: 1;
+            border: none;
+            width: 100%;
+            height: 100%;
+            background-color: #f0f4f8;
+        }
+
+        @media (max-width: 900px) {
+            .tab-btn { font-size: 12px; }
+            .tab-btn .en { font-size: 10px; }
+            .title-container { font-size: 22px; }
+            .title-container .en { font-size: 18px; }
+            .logo { height: 50px; }
+        }
+
+        @media (max-width: 600px) {
+            .logo { position: relative; left: 0; top: 0; transform: none; margin-bottom: 5px; height: 40px; }
+            .bg-icon { display: none; }
+            .title-container { font-size: 18px; margin-bottom: 6px; }
+            .title-container .en { font-size: 16px; }
+            .tabs-wrapper { gap: 2px; }
+            .tab-btn { height: 32px; font-size: 9px; border-radius: 4px; padding: 0 1px; }
+            .tab-btn .en { font-size: 8px; }
+            nav { padding: 8px 5px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <img src="image.jpg" alt="Logo" class="logo">
+        
+        <div class="bg-icon">⚽</div>
+        <div class="bg-icon">🏀</div>
+        <div class="bg-icon">🏈</div>
+        <div class="bg-icon">⚾</div>
+        <div class="bg-icon">🎾</div>
+        <div class="bg-icon">🏐</div>
+        <div class="bg-icon">🏉</div>
+        <div class="bg-icon">🎱</div>
+        <div class="bg-icon">🏓</div>
+        <div class="bg-icon">🏸</div>
+        <div class="bg-icon">🥅</div>
+        <div class="bg-icon">🏏</div>
+        <div class="bg-icon">🏑</div>
+        <div class="bg-icon">🥍</div>
+        <div class="bg-icon">🏹</div>
+        <div class="bg-icon">🥊</div>
+        <div class="bg-icon">🥋</div>
+        <div class="bg-icon">🏂</div>
+        <div class="bg-icon">⛷️</div>
+        <div class="bg-icon">⛸️</div>
+        <div class="bg-icon">🏋️</div>
+        <div class="bg-icon">🤼</div>
+        <div class="bg-icon">🤸</div>
+        <div class="bg-icon">🤺</div>
+        <div class="bg-icon">🤽</div>
+        <div class="bg-icon">🏄</div>
+        <div class="bg-icon">🏊</div>
+        <div class="bg-icon">🚣</div>
+        <div class="bg-icon">🧗</div>
+        <div class="bg-icon">🚵</div>
+
+        <div class="title-container">
+            <span class="ar">لَاعِبِي المُفَضَّل</span>
+            <span class="en">My Favorite Player</span>
+        </div>
+
+        <div class="tabs-wrapper">
+            <button class="tab-btn active" onclick="loadPage(this, 'home.html')">
+                <span class="ar">الرئيسية</span>
+                <span class="en">Home</span>
+            </button>
+            <button class="tab-btn" onclick="loadPage(this, 'grammar.html')">
+                <span class="ar">القواعد</span>
+                <span class="en">Grammar</span>
+            </button>
+            <button class="tab-btn" onclick="loadPage(this, 'vocabulary.html')">
+                <span class="ar">المفردات</span>
+                <span class="en">Vocabulary</span>
+            </button>
+            <button class="tab-btn" onclick="loadPage(this, 'structures.html')">
+                <span class="ar">تراكيب جديدة</span>
+                <span class="en">Structures</span>
+            </button>
+            <button class="tab-btn" onclick="loadPage(this, 'reading.html')">
+                <span class="ar">القراءة</span>
+                <span class="en">Reading</span>
+            </button>
+            <button class="tab-btn" onclick="loadPage(this, 'extraction.html')">
+                <span class="ar">الاستخراج</span>
+                <span class="en">Extraction</span>
+            </button>
+            <button class="tab-btn" onclick="loadPage(this, 'comprehension.html')">
+                <span class="ar">فهم المقروء</span>
+                <span class="en">Comprehension</span>
+            </button>
+            <button class="tab-btn" onclick="loadPage(this, 'speaking.html')">
+                <span class="ar">التَّحَدُّث</span>
+                <span class="en">Speaking</span>
+            </button>
+            <button class="tab-btn" onclick="loadPage(this, 'reading-quiz.html')">
+                <span class="ar">اختبار قراءة</span>
+                <span class="en">Reading Test</span>
+            </button>
+            <button class="tab-btn" onclick="loadPage(this, 'listening-quiz.html')">
+                <span class="ar">اختبار استماع</span>
+                <span class="en">Listening Test</span>
+            </button>
+        </div>
+    </nav>
+
+    <iframe id="contentFrame" src="home.html"></iframe>
+</div>
+
+<script>
+    // تحميل الأصوات مسبقاً لضمان عملها بشكل صحيح
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function loadPage(btn, url) {
+        // تغيير التبويب النشط
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('contentFrame').src = url;
+
+        // قراءة النص العربي للتبويب
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel(); // إيقاف أي قراءة سابقة
+            
+            const arText = btn.querySelector('.ar').innerText;
+            const utterance = new SpeechSynthesisUtterance(arText);
+            utterance.lang = 'ar-SA'; // تحديد اللغة العربية
+            
+            // محاولة اختيار صوت عربي مخصص إذا كان متاحاً في الجهاز
+            const voices = window.speechSynthesis.getVoices();
+            const arabicVoice = voices.find(v => v.lang.includes('ar'));
+            if (arabicVoice) utterance.voice = arabicVoice;
+            
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+</script>
+
+</body>
+</html>
